@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماشین حساب انتخاب کف‌کش/لجن‌کش</title>
+
+  <style>
+    body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+            text-align: right;
+            box-sizing: border-box;
+            color: #333;
+        }
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="number"],
+        select {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        input[type="number"]:focus,
+        select:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+        }
+        .unit-label {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 0.9em;
+            color: #777;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745; /* Green */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 30px;
+        }
+        button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        .results {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px dashed #e0e0e0;
+            display: none; /* Hidden by default */
+        }
+        .results h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            background-color: #e9f7ef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 5px solid #28a745;
+        }
+        .result-item strong {
+            color: #1a6f3a;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .result-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        .result-description {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        .error-message {
+            color: #dc3545;
+            margin-top: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            display: none;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #555;
+            text-align: justify;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .radio-group label {
+            display: inline-block;
+            margin-right: 20px;
+            font-weight: normal;
+        }
+        .radio-group input[type="radio"] {
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+  </style>
+
+  
+</head>
+<body>
+  <div class="container">
+        <h2>ماشین حساب انتخاب کف‌کش/لجن‌کش</h2>
+        <p style="text-align: center; color: #666; font-size: 0.95em;">
+            با این ماشین حساب می‌توانید پمپ کف‌کش یا لجن‌کش مناسب برای نیازهای خود را انتخاب کنید.
+        </p>
+
+        <div class="form-group">
+            <label for="wellDepth">1. عمق چاه / مخزن (یا ارتفاع مکش):</label>
+            <input type="number" id="wellDepth" min="0" step="0.1" value="3" placeholder="مثال: 3">
+            <span class="unit-label">متر (m)</span>
+            <small>حداکثر ارتفاع عمودی از سطح آب تا پمپ.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="dischargeHeight">2. ارتفاع تخلیه آب از پمپ:</label>
+            <input type="number" id="dischargeHeight" min="0" step="0.1" value="0" placeholder="مثال: 5">
+            <span class="unit-label">متر (m)</span>
+            <small>ارتفاع عمودی از خروجی پمپ تا نقطه نهایی تخلیه.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="dischargePipeLength">3. طول افقی لوله تخلیه:</label>
+            <input type="number" id="dischargePipeLength" min="0" step="0.1" value="10" placeholder="مثال: 20">
+            <span class="unit-label">متر (m)</span>
+            <small>طول لوله از پمپ تا نقطه تخلیه. (برای تخمین افت فشار).</small>
+        </div>
+
+        <div class="form-group">
+            <label for="desiredFlowRate">4. دبی مورد نیاز تخلیه:</label>
+            <input type="number" id="desiredFlowRate" min="1" step="1" value="100" placeholder="مثال: 150">
+            <span class="unit-label">لیتر بر دقیقه (LPM)</span>
+            <small>سرعت مورد نظر برای تخلیه آب/سیال.</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="fluidType">5. نوع سیال:</label>
+            <select id="fluidType">
+                <option value="clean_water">آب تمیز</option>
+                <option value="dirty_water">آب کثیف (ذرات کوچک)</option>
+                <option value="sewage">فاضلاب خانگی (با الیاف و ذرات متوسط)</option>
+                <option value="slurry">لجن غلیظ (ذرات بزرگ، جامدات)</option>
+            </select>
+            <small>نوع سیال بر انتخاب نوع پروانه و توان پمپ تأثیرگذار است.</small>
+        </div>
+
+        <div class="form-group">
+            <label>6. آیا پمپ نیاز به فلوتر (قطع کن خودکار) دارد؟</label>
+            <div class="radio-group">
+                <input type="radio" id="hasFloatYes" name="hasFloat" value="yes" checked>
+                <label for="hasFloatYes">بله (برای کارکرد اتوماتیک)</label><br>
+                <input type="radio" id="hasFloatNo" name="hasFloat" value="no">
+                <label for="hasFloatNo">خیر (کارکرد دستی یا با کنترلر بیرونی)</label>
+            </div>
+            <small>فلوتر برای جلوگیری از خشک کار کردن پمپ و کنترل سطح آب مفید است.</small>
+        </div>
+
+        <button onclick="calculateSubmersiblePump()">محاسبه پمپ پیشنهادی</button>
+
+        <p class="error-message" id="errorMessage">لطفاً تمامی فیلدهای الزامی را با اعداد مثبت و معتبر پر کنید.</p>
+
+        <div class="results" id="results">
+            <h3>نتایج و پمپ پیشنهادی:</h3>
+
+            <div class="result-item">
+                <strong>کل هد مورد نیاز:</strong>
+                <span id="outputTotalHead" class="result-value"></span>
+                <div class="result-description">مجموع ارتفاع مکش، ارتفاع تخلیه و افت فشار تخمینی در لوله.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>دبی عملیاتی مورد نیاز:</strong>
+                <span id="outputOperatingFlow" class="result-value"></span>
+                <div class="result-description">دبی مورد نیاز شما که پمپ باید در هد محاسبه شده تامین کند.</div>
+            </div>
+            
+            <div class="result-item">
+                <strong>توان تقریبی پمپ پیشنهادی:</strong>
+                <span id="outputPumpPower" class="result-value"></span>
+                <div class="result-description">توان تقریبی مورد نیاز پمپ برای این کاربرد.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>نوع پمپ و پروانه پیشنهادی:</strong>
+                <span id="outputPumpType" class="result-value"></span>
+                <div class="result-description">نوع پمپ (کف‌کش یا لجن‌کش) و نوع پروانه مناسب برای سیال شما.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>قطر خروجی پمپ پیشنهادی:</strong>
+                <span id="outputDischargeDiameter" class="result-value"></span>
+                <div class="result-description">اندازه دهانه خروجی پمپ که معمولاً بر اساس آن قطر لوله تخلیه انتخاب می‌شود.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>ویژگی‌های اضافی پیشنهادی:</strong>
+                <span id="outputAdditionalFeatures" class="result-value"></span>
+                <div class="result-description">ملاحظات و ویژگی‌های مهم برای انتخاب پمپ شما.</div>
+            </div>
+
+            <div class="note">
+                <p><strong>توجه:</strong></p>
+                <ul>
+                    <li>این محاسبات صرفاً یک تخمین اولیه برای راهنمایی هستند. برای انتخاب نهایی و دقیق پمپ، حتماً با فروشنده یا یک متخصص تأسیسات مشورت کنید.</li>
+                    <li>افت فشار در لوله بر اساس یک تخمین عمومی و برای لوله با قطر معمول (مثلاً 1 تا 2 اینچ بسته به دبی) در نظر گرفته شده است. برای لوله‌های بسیار بلند یا با اتصالات زیاد، افت فشار بیشتر خواهد بود.</li>
+                    <li>چگالی و ویسکوزیته سیالات کثیف و لجن‌ متفاوت است که بر عملکرد پمپ تأثیر می‌گذارد.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+  <script>
+    function calculateSubmersiblePump() {
+            const wellDepth = parseFloat(document.getElementById('wellDepth').value);
+            const dischargeHeight = parseFloat(document.getElementById('dischargeHeight').value);
+            const dischargePipeLength = parseFloat(document.getElementById('dischargePipeLength').value);
+            const desiredFlowRateLPM = parseFloat(document.getElementById('desiredFlowRate').value);
+            const fluidType = document.getElementById('fluidType').value;
+            const hasFloat = document.querySelector('input[name="hasFloat"]:checked').value;
+
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.style.display = 'none';
+
+            if (isNaN(wellDepth) || wellDepth < 0 || isNaN(dischargeHeight) || dischargeHeight < 0 ||
+                isNaN(dischargePipeLength) || dischargePipeLength < 0 || isNaN(desiredFlowRateLPM) || desiredFlowRateLPM <= 0) {
+                errorMessage.textContent = "لطفاً تمامی فیلدهای عددی را با مقادیر معتبر و مثبت پر کنید.";
+                errorMessage.style.display = 'block';
+                document.getElementById('results').style.display = 'none';
+                return;
+            }
+
+            // --- Constants for calculation ---
+            const G = 9.81; // m/s^2
+            const RHO_WATER = 1000; // kg/m^3
+            const RHO_SLURRY = 1100; // kg/m^3 - approximate for light slurry
+            const PUMP_EFFICIENCY_AVG = 0.6; // Average efficiency for submersible pumps
+            
+            // Simplified friction loss per meter of horizontal pipe for common diameters
+            // These values are rough estimates for typical usage
+            let frictionLossPerMeter = 0;
+            if (desiredFlowRateLPM < 50) frictionLossPerMeter = 0.05; // For small flows, smaller pipes
+            else if (desiredFlowRateLPM < 200) frictionLossPerMeter = 0.03; // For medium flows
+            else frictionLossPerMeter = 0.02; // For higher flows, larger pipes
+
+            let totalStaticHead = wellDepth + dischargeHeight;
+            let totalFrictionLoss = dischargePipeLength * frictionLossPerMeter;
+            
+            // Add extra friction loss for fittings (e.g., 2 elbows, 1 check valve)
+            totalFrictionLoss += (desiredFlowRateLPM < 100 ? 2 : 5); // Add fixed loss for minor fittings
+
+            let totalHead = totalStaticHead + totalFrictionLoss;
+
+            // Ensure a minimum head, e.g., for overcoming valve resistance etc.
+            if (totalHead < 5) totalHead = 5; 
+
+            // Adjust for fluid type (density affects power, solids affect head for a given flow slightly)
+            let fluidDensity = RHO_WATER;
+            let headMultiplier = 1;
+            let pumpType = "";
+            let impellerType = "";
+            let dischargeDiameter = "";
+            let additionalFeatures = "";
+
+            switch (fluidType) {
+                case 'clean_water':
+                    pumpType = "کف‌کش آب تمیز";
+                    impellerType = "پروانه سانتریفیوژ باز یا نیمه باز";
+                    headMultiplier = 1.0;
+                    dischargeDiameter = (desiredFlowRateLPM < 80) ? "1 اینچ" : (desiredFlowRateLPM < 200 ? "1.25 تا 1.5 اینچ" : "2 اینچ");
+                    additionalFeatures = "مناسب برای تخلیه استخر، چاه آب تمیز، آبگرفتگی. نیاز به صافی ورودی کوچک برای جلوگیری از ذرات.";
+                    break;
+                case 'dirty_water':
+                    pumpType = "کف‌کش آب کثیف";
+                    impellerType = "پروانه باز یا ورتکس (Vortex)";
+                    headMultiplier = 1.05; // Slightly more head needed due to minor solids
+                    fluidDensity = RHO_WATER * 1.02; // Slightly denser
+                    dischargeDiameter = (desiredFlowRateLPM < 100) ? "1.5 اینچ" : "2 اینچ";
+                    additionalFeatures = "مناسب برای آب‌های گل‌آلود، حوضچه‌های کوچک. پروانه باز برای عبور ذرات کوچک (تا 10-15 میلیمتر) بهتر است. فلوتر توصیه می‌شود.";
+                    break;
+                case 'sewage':
+                    pumpType = "لجن‌کش فاضلاب (Sewage Pump)";
+                    impellerType = "پروانه ورتکس (Vortex) یا تک کاناله";
+                    headMultiplier = 1.1; // More head for viscous/solid-laden fluid
+                    fluidDensity = RHO_WATER * 1.05; // Denser
+                    dischargeDiameter = (desiredFlowRateLPM < 200) ? "2 اینچ" : "2 تا 3 اینچ";
+                    additionalFeatures = "مناسب برای چاه‌های فاضلاب خانگی. پروانه ورتکس برای جلوگیری از گرفتگی با الیاف و ذرات. حتماً با فلوتر استفاده شود.";
+                    break;
+                case 'slurry':
+                    pumpType = "لجن‌کش صنعتی/فاضلاب سنگین (Slurry/Grinder Pump)";
+                    impellerType = "پروانه خردکننده (Grinder) یا کانالی (Channel) با دهانه بزرگ";
+                    headMultiplier = 1.2; // Significantly more head for highly viscous/solid-laden fluid
+                    fluidDensity = RHO_SLURRY; // Even denser
+                    dischargeDiameter = "2.5 تا 4 اینچ"; // Larger for solids
+                    additionalFeatures = "مناسب برای فاضلاب صنعتی، لجن غلیظ، سیالات حاوی جامدات بزرگ. پمپ خردکننده برای خرد کردن جامدات قبل از پمپاژ. نیاز به طراحی تخصصی‌تر سیستم.";
+                    break;
+            }
+
+            totalHead *= headMultiplier; // Adjust total head based on fluid type
+            
+            // Convert LPM to m^3/s for power calculation
+            const flowRateM3s = desiredFlowRateLPM / 60000;
+
+            // Hydraulic Power (kW) = (Q * H * rho * g) / 1000
+            const hydraulicPowerKW = (flowRateM3s * totalHead * fluidDensity * G) / 1000;
+            const inputPowerKW = hydraulicPowerKW / PUMP_EFFICIENCY_AVG;
+            let pumpPowerHP = inputPowerKW * 1.341; // Convert kW to HP
+
+            // Round HP to common commercial sizes for recommendation
+            if (pumpPowerHP < 0.25) pumpPowerHP = 0.25;
+            else if (pumpPowerHP < 0.5) pumpPowerHP = 0.5;
+            else if (pumpPowerHP < 0.75) pumpPowerHP = 0.75;
+            else if (pumpPowerHP < 1) pumpPowerHP = 1;
+            else if (pumpPowerHP < 1.5) pumpPowerHP = 1.5;
+            else if (pumpPowerHP < 2) pumpPowerHP = 2;
+            else if (pumpPowerHP < 3) pumpPowerHP = 3;
+            else if (pumpPowerHP < 4) pumpPowerHP = 4;
+            else if (pumpPowerHP < 5.5) pumpPowerHP = 5.5; // Commercial 5.5 HP
+            else pumpPowerHP = Math.ceil(pumpPowerHP); // For larger pumps, round up
+
+            let recommendedHPRange = "";
+            if (pumpPowerHP <= 0.75) recommendedHPRange = `${pumpPowerHP.toFixed(2)} تا 1 اسب بخار`;
+            else if (pumpPowerHP <= 2) recommendedHPRange = `${pumpPowerHP.toFixed(2)} تا 2.5 اسب بخار`;
+            else if (pumpPowerHP <= 4) recommendedHPRange = `${pumpPowerHP.toFixed(2)} تا 4 اسب بخار`;
+            else recommendedHPRange = `بالای ${pumpPowerHP.toFixed(1)} اسب بخار`;
+
+
+            if (hasFloat === 'yes') {
+                additionalFeatures += " **(دارای فلوتر داخلی)**";
+            } else {
+                additionalFeatures += " **(بدون فلوتر، نیاز به کنترلر خارجی)**";
+            }
+
+            // Display results
+            document.getElementById('outputTotalHead').textContent = `${totalHead.toFixed(1)} متر`;
+            document.getElementById('outputOperatingFlow').textContent = `${desiredFlowRateLPM.toFixed(0)} لیتر بر دقیقه`;
+            document.getElementById('outputPumpPower').textContent = recommendedHPRange;
+            document.getElementById('outputPumpType').textContent = `${pumpType} با ${impellerType}`;
+            document.getElementById('outputDischargeDiameter').textContent = dischargeDiameter;
+            document.getElementById('outputAdditionalFeatures').textContent = additionalFeatures;
+
+            document.getElementById('results').style.display = 'block';
+        }
+  </script>
+</body>
+</html>
